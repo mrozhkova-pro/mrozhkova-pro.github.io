@@ -19,14 +19,18 @@
 | `Портфолио/` | 9 PDF-работ и 9 превью `.prev.png` к ним — подгружаются на странице портфолио |
 | `pdfjs/` | Локальная сборка PDF.js 3.11.174 (`pdf.min.js`, `pdf.worker.min.js`, `LICENSE`) для встроенного просмотра PDF |
 | `M.Rozhkova_Pro_Presentation.pdf` | Презентация методиста (13 слайдов) — открывается на главной странице по кнопке «Презентация» рядом с бейджем |
-| `chat-history.txt` | Память истории работ по сайту с отчётами сессий (локальный файл, исключён в `.gitignore`, на сайт не публикуется) |
 | `hero-bg.jpg` | Фоновое изображение hero-секции |
 | `qr-mail.png` | QR-код ссылки на почту (в футере обеих страниц) |
 | `qr-max.png` | QR-код ссылки на мессенджер Max (в футере обеих страниц) |
+| `favicon.svg` | Иконка сайта (SVG) |
+| `favicon.ico` | Иконка сайта (ICO, fallback) |
+| `robots.txt` | Правила для поисковых роботов (разрешён обход, указан Sitemap) |
+| `sitemap.xml` | Карта сайта для поисковых систем (главная и портфолио) |
+| `chat-history-1.txt`, `chat-history-2.txt` | Локальные журналы истории работ по сайту (на сайт не публикуются, исключены из git) |
 | `flip-demo.html` | Отдельная демо-страница «Листалка» — в сайт не публикуется (её нет в `deploy.yml`) |
 | `README.md` | Этот файл |
 | `.github/workflows/deploy.yml` | GitHub Actions workflow: автоматическая публикация на GitHub Pages |
-| `.gitignore` | Служебные и секретные файлы, исключённые из репозитория (в т.ч. `chat-history.txt`, `*.pptx`) |
+| `.gitignore` | Служебные и секретные файлы, исключённые из репозитория (в т.ч. журналы чата, `*.pptx`) |
 
 ## Портфолио
 
@@ -83,6 +87,19 @@ PDF открываются во встроенном просмотрщике. �
 - Публичный репозиторий (витрина GitHub Pages): `mrozhkova-pro/mrozhkova-pro.github.io`
 - Исходный (приватный) репозиторий: `mrozhkova-pro/my-site`
 
+## SEO
+
+На главной странице (`index.html`) настроены базовые SEO-сигналы:
+
+- `<title>` и `<meta name="description">` (имя сайта для выдачи: `М.Rozhkova - Методист-разработчик`);
+- canonical: `https://mrozhkova-pro.github.io/`;
+- Open Graph (`og:title`, `og:description`, `og:type`, `og:url`, `og:site_name`, `og:image`) и Twitter Card;
+- структурированные данные Schema.org (`JSON-LD`): `WebSite` (name/alternateName/url) и `ProfessionalService`;
+- `robots.txt` и `sitemap.xml`;
+- favicon (`favicon.svg` + `favicon.ico`).
+
+Примечание: отображение имени сайта (site name) в Google обновляется после переобхода; при необходимости можно запросить переиндексацию главной страницы в Google Search Console.
+
 ## Схема деплоя
 
 `push` в `main` репозитория `mrozhkova-pro/my-site` → GitHub Actions (`deploy.yml`) копирует в публичный репозиторий `mrozhkova-pro/mrozhkova-pro.github.io`:
@@ -90,6 +107,7 @@ PDF открываются во встроенном просмотрщике. �
 - страницы `index.html`, `portfolio.html` и `README.md`;
 - картинки `hero-bg.jpg`, `qr-mail.png`, `qr-max.png`;
 - PDF презентации `M.Rozhkova_Pro_Presentation.pdf`;
+- SEO/служебные файлы: `robots.txt`, `sitemap.xml`, `favicon.svg`, `favicon.ico`;
 - папку `pdfjs/` с локальной сборкой PDF.js;
 - папку `Портфолио/` с примерами работ.
 
@@ -136,7 +154,7 @@ PDF открываются во встроенном просмотрщике. �
 5. Посмотреть консоль браузера: ошибок быть не должно.
 6. При проверке с диска (`file://`) убедиться, что сработал резервный просмотрщик браузера.
 
-Локальный журнал `chat-history.txt` ведётся для истории работ по сайту и на сайт не публикуется.
+Локальные журналы `chat-history-1.txt`, `chat-history-2.txt` ведутся для истории работ по сайту и на сайт не публикуются (исключены из git).
 
 ## Требования
 
