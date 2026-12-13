@@ -8,8 +8,7 @@
 
     <!-- ====== SEO: canonical, favicon, структурированные данные ====== -->
     <link rel="canonical" href="https://mrozhkova-pro.github.io/portfolio.html" />
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="icon" href="favicon.png" type="image/png" />
 
     <script type="application/ld+json">
     {
@@ -311,8 +310,12 @@
             text-decoration: none;
             letter-spacing: -0.2px;
             font-size: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
         }
-        .logo span {
+        .logo .logo-pro {
             color: #b47c2a;
         }
         .menu {
@@ -1088,6 +1091,8 @@
             document.documentElement.classList.add('ios');
         }
     </script>
+    <!-- 3D-яблоко в шапке: общий для всех страниц -->
+    <link rel="stylesheet" href="apple-header.css">
 </head>
 <body>
 
@@ -1100,7 +1105,12 @@
 
     <header class="nav">
         <div class="container nav-inner">
-            <a class="logo" href="index.html">M.Rozhkova.<span>Pro</span></a>
+            <a class="logo" href="index.html">
+                <div class="apple-container" aria-hidden="true">
+                    <canvas class="apple-canvas" width="110" height="127"></canvas>
+                </div>
+                <span class="logo-text" data-text="M.Rozhkova.Pro">M.Rozhkova.<span class="logo-pro">Pro</span></span>
+            </a>
             <nav class="menu">
                 <a href="index.html#programs">Программы</a>
                 <a href="index.html#services">Услуги</a>
@@ -1906,6 +1916,7 @@
             });
         }
     </script>
+    <script src="apple-header.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,73 @@
+/* ==========================================================================
+   3D-яблоко в шапке: медальон из видео + золотой блик по тексту логотипа.
+   Подключается на всех страницах: <link rel="stylesheet" href="apple-header.css">
+   ========================================================================== */
+
+/* --- сам медальон --------------------------------------------------------- */
+.apple-container {
+    width: 49px;
+    aspect-ratio: 110 / 127;   /* ячейка спрайта — не растягивать яблоко */
+    margin-left: -6px;            /* чуть левее текста */
+    position: relative;
+    top: 2px;               /* чуть ниже — ближе к нижнему краю стекла */
+    flex: 0 0 auto;
+    pointer-events: none;
+}
+.apple-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* объём: мягкая тень под медальоном — он читается над стеклом */
+    filter: drop-shadow(0 1px 2px rgba(0, 45, 50, .38))
+            drop-shadow(0 4px 9px rgba(0, 45, 50, .20));
+}
+
+/* --- золотой блик по тексту логотипа -------------------------------------- */
+.logo-text {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+}
+.logo-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    color: transparent;
+    background-image: linear-gradient(100deg,
+        rgba(255, 231, 160, 0) 43%,
+        rgba(255, 231, 160, .9) 47%,
+        #fffbe6 50%,
+        rgba(255, 213, 79, .9) 53%,
+        rgba(255, 231, 160, 0) 57%,
+        rgba(255, 231, 160, 0) 100%);
+    background-repeat: no-repeat;
+    background-size: 200% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0;
+}
+.logo-text.shine::after {
+    opacity: 1;
+    animation: logoShine 1s linear;
+}
+@keyframes logoShine {
+    from { background-position: 100% 0; }
+    to { background-position: 0% 0; }
+}
+
+/* --- размеры под шапку ---------------------------------------------------- */
+@media (max-width: 768px) {
+    .apple-container { width: 45px; }
+}
+@media (max-width: 600px) {
+    .apple-container { width: 41px; }
+}
+@media (max-width: 340px) {
+    .apple-container { display: none; }
+}

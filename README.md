@@ -22,8 +22,10 @@
 | `hero-bg.jpg` | Фоновое изображение hero-секции |
 | `qr-mail.png` | QR-код ссылки на почту (в футере обеих страниц) |
 | `qr-max.png` | QR-код ссылки на мессенджер Max (в футере обеих страниц) |
-| `favicon.svg` | Иконка сайта (SVG) |
-| `favicon.ico` | Иконка сайта (ICO, fallback) |
+| `favicon.png` | Иконка сайта (PNG) |
+| `apple-header.css` | Стили общей шапки (медальон яблока, блик по логотипу) |
+| `apple-header.js` | JS вращения яблока из спрайта (общие для всех страниц) |
+| `генерация/` | Спрайт-лента яблока: `apple-medal.png` (запас) и `apple-medal.webp` (основной), 62 кадра, 8×8, кадр 110×127 |
 | `robots.txt` | Правила для поисковых роботов (разрешён обход, указан Sitemap) |
 | `sitemap.xml` | Карта сайта для поисковых систем (главная и портфолио) |
 | `chat-history-1.txt`, `chat-history-2.txt` | Локальные журналы истории работ по сайту (на сайт не публикуются, исключены из git) |
@@ -96,7 +98,7 @@ PDF открываются во встроенном просмотрщике. �
 - Open Graph (`og:title`, `og:description`, `og:type`, `og:url`, `og:site_name`, `og:image`) и Twitter Card;
 - структурированные данные Schema.org (`JSON-LD`): `WebSite` (name/alternateName/url) и `ProfessionalService`;
 - `robots.txt` и `sitemap.xml`;
-- favicon (`favicon.svg` + `favicon.ico`).
+- favicon (`favicon.png`).
 
 Примечание: отображение имени сайта (site name) в Google обновляется после переобхода; при необходимости можно запросить переиндексацию главной страницы в Google Search Console.
 
@@ -107,7 +109,9 @@ PDF открываются во встроенном просмотрщике. �
 - страницы `index.html`, `portfolio.html` и `README.md`;
 - картинки `hero-bg.jpg`, `qr-mail.png`, `qr-max.png`;
 - PDF презентации `M.Rozhkova_Pro_Presentation.pdf`;
-- SEO/служебные файлы: `robots.txt`, `sitemap.xml`, `favicon.svg`, `favicon.ico`;
+- SEO/служебные файлы: `robots.txt`, `sitemap.xml`, `favicon.png`;
+- общие файлы шапки: `apple-header.css`, `apple-header.js`;
+- спрайт яблока: папка `генерация/` (`apple-medal.png`, `apple-medal.webp`).
 - папку `pdfjs/` с локальной сборкой PDF.js;
 - папку `Портфолио/` с примерами работ.
 
