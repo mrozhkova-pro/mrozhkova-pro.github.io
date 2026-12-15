@@ -1,28 +1,32 @@
 /* ==========================================================================
-   3D-яблоко в шапке: медальон из видео + золотой блик по тексту логотипа.
-   Подключается на всех страницах: <link rel="stylesheet" href="apple-header.css">
+   3D-apple in header: the original video, sized to fit the glass bar.
+   Shared include: <link rel="stylesheet" href="apple-header.css">
    ========================================================================== */
 
-/* --- сам медальон --------------------------------------------------------- */
+/* --- container: exactly the video size, full height of the 64px glass bar -- */
 .apple-container {
-    width: 49px;
-    aspect-ratio: 110 / 127;   /* ячейка спрайта — не растягивать яблоко */
-    margin-left: -6px;            /* чуть левее текста */
+    height: 64px;              /* same height as top glass bar (nav 64px) */
+    aspect-ratio: 16 / 9;      /* video is 1280x720 -> no letterbox, no crop */
+    margin-left: -42px;        /* shifted a little right (10px), still away from letters */
+    margin-right: 4px;         /* small gap before M.Rozhkova.Pro (logo flex-gap 10px + 4px = 14px total) */
     position: relative;
-    top: 2px;               /* чуть ниже — ближе к нижнему краю стекла */
+    top: 0;
+    align-self: center;
     flex: 0 0 auto;
+    overflow: hidden;
     pointer-events: none;
 }
-.apple-canvas {
+
+.apple-video {
     display: block;
     width: 100%;
     height: 100%;
-    /* объём: мягкая тень под медальоном — он читается над стеклом */
-    filter: drop-shadow(0 1px 2px rgba(0, 45, 50, .38))
-            drop-shadow(0 4px 9px rgba(0, 45, 50, .20));
+    object-fit: cover;         /* container already matches 16:9 */
+    object-position: center center;
+    background: transparent;
 }
 
-/* --- золотой блик по тексту логотипа -------------------------------------- */
+/* --- shine sweep on logo text ------------------------------------------- */
 .logo-text {
     position: relative;
     display: inline-block;
@@ -61,12 +65,12 @@
     to { background-position: 0% 0; }
 }
 
-/* --- размеры под шапку ---------------------------------------------------- */
+/* --- responsive ---------------------------------------------------------- */
 @media (max-width: 768px) {
-    .apple-container { width: 45px; }
+    .apple-container { height: 60px; margin-left: -34px; margin-right: 4px; }
 }
 @media (max-width: 600px) {
-    .apple-container { width: 41px; }
+    .apple-container { height: 54px; margin-left: -26px; margin-right: 2px; }
 }
 @media (max-width: 340px) {
     .apple-container { display: none; }

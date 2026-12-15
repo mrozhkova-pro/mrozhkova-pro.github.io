@@ -1,95 +1,76 @@
-/* Логотип: вращение яблока из видео -> золотой блик (1 с) -> пауза 4 с -> повтор.
-   Спрайт: генерация/apple-medal.webp — 62 кадра (3 полных оборота), 8 x 8, кадр 110 x 127.
-   Весь ролик в листе, поэтому цикл без рывка. */
+/* 3D apple video in header — same rhythm as the backup:
+   the whole rotation plays in ~2 s (SPIN_MS) -> the video stops on its
+   last frame -> golden shine on the logo text 1 s -> stay stopped 4 s
+   -> restart from the very beginning. Every cycle is identical, so the
+   rotation always starts and ends at the same point (even rhythm). */
 (function () {
-    const canvas = document.querySelector('.apple-canvas');
-    if (!canvas) return;
     const logoText = document.querySelector('.logo-text');
-
-    const ctx = canvas.getContext('2d');
-    const FRAME_W = 110;    /* размер кадра в спрайте */
-    const FRAME_H = 127;
-    const COLS = 8;          /* раскладка спрайт-листа: 8 x 8 */
-    const COUNT = 62;        /* кадров в листе — весь ролик (3 оборота) */
-    const SPIN_MS = 2000;    /* длительность вращения — единственная настройка темпа */
-    const SHINE_MS = 1000;   /* золотой блик на тексте */
-    const PAUSE_MS = 4000;   /* пауза между циклами */
-    const FRAME_MS = SPIN_MS / COUNT;
+    const video = document.querySelector('.apple-video');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function drawFrame(i) {
-        if (!sheetReady) return;
-        const sx = (i % COLS) * FRAME_W;
-        const sy = Math.floor(i / COLS) * FRAME_H;
-        ctx.clearRect(0, 0, FRAME_W, FRAME_H);
-        ctx.drawImage(sheet, sx, sy, FRAME_W, FRAME_H, 0, 0, FRAME_W, FRAME_H);
+    const SPIN_MS = 2000;     /* the whole video (full rotation) plays in 2 s, as in the backup */
+    const SHINE_MS = 1000;    /* shine sweep on the text while the apple is stopped */
+    const PAUSE_MS = 4000;    /* stay stopped before the next rotation */
+
+    function play() {
+        if (!video) return;
+        try { video.currentTime = 0; } catch (e) {}
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
     }
 
-    let sheetReady = false;
-    const sheet = new Image();
-    sheet.onload = () => {
-        sheetReady = true;
-        if (reduced) drawFrame(0); /* без анимации — просто статичный кадр */
-    };
-    sheet.onerror = () => {
-        /* WebP не поддержан — берём PNG-версию того же листа */
-        if (sheet.src.slice(-5) !== '.webp') return;
-        sheet.src = sheet.src.slice(0, -5) + '.png';
-    };
-    sheet.src = 'генерация/apple-medal.webp';
-
-    if (reduced) return;
-
-    const CYCLE_MS = SPIN_MS + SHINE_MS + PAUSE_MS;
-    let start = performance.now();
-    let drawn = -1;
-    let shining = false;
-
-    function setShine(on) {
-        if (!logoText) return;
-        logoText.classList.toggle('shine', on);
+    function stopHere() {
+        if (!video) return;
+        try { video.pause(); } catch (e) {}
     }
 
-    function tick(now) {
-        const t = now - start;
+    if (video) {
+        video.muted = true;
+        video.defaultMuted = true;
+        video.playsInline = true;
+        video.loop = false;             /* we control the restart ourselves */
 
-        if (t >= CYCLE_MS) {          /* цикл закончился — начинаем заново */
-            start = now;
-            drawn = -1;
-            if (shining) {
-                shining = false;
-                setShine(false);
+        /* speed the video up so the full rotation fits into SPIN_MS
+           (the backup played the whole sprite — 3 turns — in 2 s) */
+        function tune() {
+            if (isFinite(video.duration) && video.duration > 0) {
+                video.playbackRate = video.duration * 1000 / SPIN_MS;
             }
-            requestAnimationFrame(tick);
+        }
+        if (video.readyState >= 1) tune();
+        else video.addEventListener('loadedmetadata', tune, { once: true });
+
+        if (reduced) {
+            /* no animation — just a static first frame */
+            video.removeAttribute('autoplay');
+            stopHere();
+            const showFrame = function () {
+                try { video.currentTime = 0.05; } catch (e) {}
+                stopHere();
+            };
+            if (video.readyState >= 1) showFrame();
+            else video.addEventListener('loadedmetadata', showFrame, { once: true });
             return;
         }
 
-        if (t < SPIN_MS) {
-            const i = Math.min(COUNT - 1, Math.floor(t / FRAME_MS));
-            if (i !== drawn) {
-                drawn = i;
-                drawFrame(i);
-            }
-            if (shining) {
-                shining = false;
-                setShine(false);
-            }
-        } else if (t < SPIN_MS + SHINE_MS) {
-            if (!shining) {
-                shining = true;
-                if (drawn !== COUNT - 1) {
-                    drawn = COUNT - 1;
-                    drawFrame(COUNT - 1);
-                }
-                setShine(true);
-            }
-        } else if (shining) {
-            shining = false;
-            setShine(false);
-        }
+        stopHere();                      /* autoplay in the markup is only a no-JS fallback */
 
-        requestAnimationFrame(tick);
+        /* rotation finished (video ended on its last frame) ->
+           shine on the letters -> stay stopped -> rotate again */
+        video.addEventListener('ended', function () {
+            if (logoText) {
+                logoText.classList.add('shine');
+                setTimeout(function () {
+                    logoText.classList.remove('shine');
+                    setTimeout(play, PAUSE_MS);
+                }, SHINE_MS);
+            } else {
+                setTimeout(play, PAUSE_MS);
+            }
+        });
+
+        /* first cycle: start as soon as the metadata (duration) is known */
+        if (video.readyState >= 1) play();
+        else video.addEventListener('loadedmetadata', play, { once: true });
     }
-
-    requestAnimationFrame(tick);
 })();
