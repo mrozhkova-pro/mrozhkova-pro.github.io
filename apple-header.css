@@ -3,12 +3,12 @@
    Shared include: <link rel="stylesheet" href="apple-header.css">
    ========================================================================== */
 
-/* --- container: exactly the video size, full height of the 64px glass bar -- */
+/* --- container: exactly the cropped video size, full height of the 64px bar -- */
 .apple-container {
     height: 64px;              /* same height as top glass bar (nav 64px) */
-    aspect-ratio: 16 / 9;      /* video is 1280x720 -> no letterbox, no crop */
-    margin-left: -42px;        /* shifted a little right (10px), still away from letters */
-    margin-right: 4px;         /* small gap before M.Rozhkova.Pro (logo flex-gap 10px + 4px = 14px total) */
+    aspect-ratio: 65 / 72;     /* cropped video is 650x720 -> no letterbox, no crop */
+    margin-left: -36px;        /* moved 6px toward the logo; keeps the text in place */
+    margin-right: -2px;        /* outer width unchanged, visual gap to letters now 8px */
     position: relative;
     top: 0;
     align-self: center;
@@ -67,10 +67,10 @@
 
 /* --- responsive ---------------------------------------------------------- */
 @media (max-width: 768px) {
-    .apple-container { height: 60px; margin-left: -34px; margin-right: 4px; }
+    .apple-container { height: 60px; margin-left: -18px; margin-right: -2px; }
 }
 @media (max-width: 600px) {
-    .apple-container { height: 54px; margin-left: -26px; margin-right: 2px; }
+    .apple-container { height: 54px; margin-left: -2px; margin-right: -4px; }
 }
 @media (max-width: 340px) {
     .apple-container { display: none; }
